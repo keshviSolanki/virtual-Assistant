@@ -39,8 +39,9 @@ export const signup = async (req, res) => {
     res.cookie("token", token, {
       httpOnly: true, // ❌ fixed typo (was httOnly)
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-      sameSite: "strict",
-      secure: false, // set true in production (HTTPS)
+      secure: false,
+      sameSite: "lax", // set true in production (HTTPS)
+      path: "/",
     });
 
     /* ⚠️ SECURITY NOTE:
@@ -92,8 +93,9 @@ export const login = async (req, res) => {
     res.cookie("token", token, {
       httpOnly: true, // ❌ fixed typo
       maxAge: 7 * 24 * 60 * 60 * 1000,
-      sameSite: "lax",
       secure: false,
+      sameSite: "lax",
+      path: "/",
     });
 
     /* ⚠️ SECURITY NOTE:
@@ -122,9 +124,16 @@ export const login = async (req, res) => {
    LOGOUT CONTROLLER
 ========================================================= */
 export const logOut = async (req, res) => {
+  console.log("🔥 LOGOUT CONTROLLER CALLED");
   try {
     // 🍪 remove cookie (logout user)
-    res.clearCookie("token");
+    // res.clearCookie("token");
+    res.clearCookie("token", {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax", // Required for cross-origin cookies (if frontend/backend URLs differ)
+      path: "/",
+    });
 
     return res.status(200).json({
       message: "logout successful",

@@ -23,24 +23,23 @@ function App() {
   }
   return (
     <Routes>
-      {/*learn more*/}
-      <Route path="/learn-more" element={<LearnMore />} />
+      {/* Public Routes */}
+      <Route path="/" element={<FrontPage />} />
 
-      {/* Landing Page */}
-      <Route path="/landing" element={<FrontPage />} />
+      <Route path="/learn-more" element={<LearnMore />} />
 
       {/* Authentication */}
       <Route
         path="/signin"
-        element={!userData ? <SignIn /> : <Navigate to="/customize" replace />}
+        element={userData ? <Navigate to="/customize" replace /> : <SignIn />}
       />
 
       <Route
         path="/signup"
-        element={!userData ? <SignUp /> : <Navigate to="/customize" replace />}
+        element={userData ? <Navigate to="/customize" replace /> : <SignUp />}
       />
 
-      {/* Assistant Setup */}
+      {/* Protected Routes */}
       <Route
         path="/customize"
         element={userData ? <Customize /> : <Navigate to="/signin" replace />}
@@ -56,12 +55,9 @@ function App() {
         path="/home"
         element={userData ? <Home /> : <Navigate to="/signin" replace />}
       />
-      <Route
-        path="/"
-        element={
-          userData ? <Navigate to="/home" /> : <Navigate to="/signin" replace />
-        }
-      />
+
+      {/* Unknown Route */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

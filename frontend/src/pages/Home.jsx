@@ -45,9 +45,10 @@ function Home() {
   // =============================
   const handlelogOut = async () => {
     try {
-      await axios.get(`${serverUrl}/api/auth/logout`, {
+      await axios.get(`${serverUrl}/api/authentication/logout`, {
         withCredentials: true,
       });
+      localStorage.removeItem("userData"); // use whatever key name you saved it under
       setUserData(null);
       navigate("/signin");
     } catch (error) {
