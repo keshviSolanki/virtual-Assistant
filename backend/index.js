@@ -12,7 +12,7 @@ const app = expres(); // express ni badhi j vastu method aa te badhu app thi acc
 
 app.use(
   cors({
-    origin: "http://localhost:5173", // kyathi request aavi chhe
+    origin: "https://virtual-assistant-kesh.onrender.com", // kyathi request aavi chhe
     credentials: true,
   }),
 );
