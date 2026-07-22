@@ -4,7 +4,7 @@ import axios from "axios";
 export const UserDataContext = createContext();
 
 const UserContext = ({ children }) => {
-  const serverUrl = "http://localhost:8080";
+  const serverUrl = "https://virtual-assistant-l8t6.onrender.com";
 
   const [userData, setUserData] = useState(null);
   const [loading, setLoading] = useState(true);
