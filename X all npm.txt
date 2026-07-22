@@ -1,0 +1,15 @@
+main file - index.js == nodemon index.js
+
+npm init 
+npm i express mongoose dotenv cookie-parser                     
+npm i jsonwebtoken  == authentication time a tocken genereate krva
+npm i bcryptjs == pass word ne hash kari save krva
+npm i clodinary  multer == image upload krava
+npm i cors
+
+
+//frontend
+npm create vite@latest
+npm install tailwindcss @tailwindcss/vite // follow telwind website steps
+
+npm i react-route-dom react-icons axios
