@@ -6,17 +6,7 @@
 
 ### 🌐 Live Website
 
-**[Visit Tina AI → ADD YOUR LIVE WEBSITE LINK HERE]**
-
-### ⚙️ Backend API
-
-**[Backend API → ADD YOUR BACKEND LIVE LINK HERE]**
-
-### 🎥 Demo Video
-
-**[Watch Demo → ADD YOUR DEMO VIDEO LINK HERE]**
-
----
+https://virtual-assistant-kesh.onrender.com/
 
 ## 📖 About The Project
 
@@ -411,7 +401,7 @@ Building Tina AI helped me gain practical experience in:
 
 Full Stack Developer focused on building modern web applications and AI-powered products.
 
-**GitHub:** https://virtual-assistant-kesh.onrender.com/
+**GitHub:** https://github.com/keshviSolanki/virtual-Assistant
 
 ---
 
